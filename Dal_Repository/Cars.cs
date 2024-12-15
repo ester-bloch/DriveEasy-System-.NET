@@ -13,6 +13,21 @@ namespace Dal_Repository
             var q1 =await  db.Cars.Include(c => c.CarModelNavigation ).Include(c=>c.EngineTypeNavigation ).ToListAsync();
             return Convertors.CarConvertor.ToListCarsDto(q1);
         }
+        public async Task<int> UpdateIsEmptyAsync(int id, bool isEmpty)
+        {
+            models.RentCarsContext db = new models.RentCarsContext();
+            var c = await db.Cars.FirstOrDefaultAsync(c => c.Id == id);
+            if (c == null)
+                return -1;
+            else
+            {
+                c.Empty = isEmpty;
+                int x = await db.SaveChangesAsync();
+                return x;
+            }
+
+        }
+
         public async Task<int> AddAsync(Dto_Common_Enteties.CarDto carDto)
         {
             try
