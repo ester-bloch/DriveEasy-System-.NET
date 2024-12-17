@@ -23,8 +23,8 @@ namespace WebApi.Controllers
         public async Task<int> PostAsync(Dto_Common_Enteties.LendDto u, int carId)
         {
             Bll_Services.LendsBll Lends = new Bll_Services.LendsBll();
-            Bll_Services.CarsBll cars = new Bll_Services.CarsBll();
-            cars.UpdateIsEmptyAsync(carId, false);
+            //Bll_Services.CarsBll cars = new Bll_Services.CarsBll();
+            //cars.UpdateIsEmptyAsync(carId, false);
             return await Lends.AddAsync(u);
         }
         [HttpPut]

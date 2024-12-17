@@ -13,6 +13,8 @@
   <ItemGroup>
     <ProjectReference Include="..\bll_Services\bll_Services.csproj" />
     <ProjectReference Include="..\Dto_Common_Enteties\Dto_Common_Enteties.csproj" />
+    <ProjectReference Include="..\IBll_Services\IBll_Services.csproj" />
+    <ProjectReference Include="..\IDal_Reposirory\IDal_Reposirory.csproj" />
   </ItemGroup>
 
 </Project>

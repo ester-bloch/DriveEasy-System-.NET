@@ -11,6 +11,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "bll_Services", "bll_Service
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "WebApi\WebApi.csproj", "{B4A55B87-2246-47AD-B167-F87546CC488A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IDal_Reposirory", "IDal_Reposirory\IDal_Reposirory.csproj", "{79D528EF-C38C-44FD-86A9-86D6549D40D3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IBll_Services", "IBll_Services\IBll_Services.csproj", "{9187A0C0-8273-431D-B599-82CAC754A855}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +37,14 @@ Global
 		{B4A55B87-2246-47AD-B167-F87546CC488A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B4A55B87-2246-47AD-B167-F87546CC488A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B4A55B87-2246-47AD-B167-F87546CC488A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{79D528EF-C38C-44FD-86A9-86D6549D40D3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{79D528EF-C38C-44FD-86A9-86D6549D40D3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{79D528EF-C38C-44FD-86A9-86D6549D40D3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{79D528EF-C38C-44FD-86A9-86D6549D40D3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9187A0C0-8273-431D-B599-82CAC754A855}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9187A0C0-8273-431D-B599-82CAC754A855}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9187A0C0-8273-431D-B599-82CAC754A855}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9187A0C0-8273-431D-B599-82CAC754A855}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

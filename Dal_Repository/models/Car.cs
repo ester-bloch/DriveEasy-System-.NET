@@ -36,4 +36,6 @@ public partial class Car
     public virtual CarModel? CarModelNavigation { get; set; }
 
     public virtual EngineType? EngineTypeNavigation { get; set; }
+
+    public virtual ICollection<Lend> Lends { get; set; } = new List<Lend>();
 }

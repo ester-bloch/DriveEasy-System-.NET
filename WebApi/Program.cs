@@ -1,3 +1,6 @@
+using IBll_Services;
+using IDal_Reposirory;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -7,9 +10,11 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddCors(o => o.AddPolicy("Allow All", opt => opt.AllowAnyHeader().AllowAnyMethod().AllowAnyOrigin()));
+builder.Services.AddScoped<IcarsBll, Bll_Services.CarsBll>();
+builder.Services.AddScoped<IDal_Repository_Cars, Dal_Repository.Cars>();
+// Configure the HTTP request pipeline.
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

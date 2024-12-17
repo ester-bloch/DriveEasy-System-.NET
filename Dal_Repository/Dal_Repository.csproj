@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Dto_Common_Enteties\Dto_Common_Enteties.csproj" />
+    <ProjectReference Include="..\IDal_Reposirory\IDal_Reposirory.csproj" />
   </ItemGroup>
 
 </Project>

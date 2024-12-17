@@ -21,8 +21,8 @@ namespace Dal_Repository.Convertors
             uNew.UserTypesId = user.UserTypesId;
             uNew.Password = user.Password;
             uNew.Tz=user.Tz;
-            if(user.UserType != null) 
-                uNew.UserTypesDescription = user.UserType.Description;
+            if(user.UserTypes != null) 
+                uNew.UserTypesDescription = user.UserTypes.Description;
             return uNew;
         }
         public static List<Dto_Common_Enteties.UserDto> ToListUserDto(List<models.User > users)

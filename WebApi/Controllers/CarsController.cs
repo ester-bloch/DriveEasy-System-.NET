@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using IBll_Services;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebApi.Controllers
@@ -7,48 +8,44 @@ namespace WebApi.Controllers
     [ApiController]
     public class CarsController : ControllerBase
     {
+        IcarsBll Bllc;
+        public CarsController(IcarsBll c) { Bllc=c;}
         [HttpGet]
         public async Task<List<Dto_Common_Enteties.CarDto>> getAsync()
         {
-            Bll_Services.CarsBll Bllc = new Bll_Services.CarsBll();
             return await Bllc.SelectAllAsync();
 
         }
         [HttpDelete]
         public async Task<int> deleteAsync(int id)
         {
-            Bll_Services.CarsBll cars = new Bll_Services.CarsBll();
-            return await cars.DeleteAsync(id);
+            return await Bllc.DeleteAsync(id);
         }
         [HttpPost]
         public async Task<int> PostAsync( Dto_Common_Enteties.CarDto u)
         {
-            Bll_Services.CarsBll cars = new Bll_Services.CarsBll();
-            return await cars.AddAsync( u);
+            return await Bllc.AddAsync( u);
         }
         [HttpPut]
         public async Task<int> PutAsync(int id, Dto_Common_Enteties.CarDto u)
         {
-            Bll_Services.CarsBll cars = new Bll_Services.CarsBll();
-            return await cars.UpdateAsync(id, u);
+            return await Bllc.UpdateAsync(id, u);
         }
 
         [HttpPut]
         [Route("IsEmpty")]
         public async Task<int> ChangeIsEmptyAsync(int id,bool empty)
         {
-            Bll_Services.CarsBll cars = new Bll_Services.CarsBll();
-            return await cars.UpdateIsEmptyAsync(id,empty);
+            return await Bllc.UpdateIsEmptyAsync(id,empty);
         }
 
         [HttpPost]
         [Route("postMany")]
         public async Task<int> PostManyAsync( List <Dto_Common_Enteties.CarDto> u)
         { int x=0;
-            Bll_Services.CarsBll cars = new Bll_Services.CarsBll();
             foreach (var item in u)
             {
-               x= await cars.AddAsync(item);
+               x= await Bllc.AddAsync(item);
             }
             return x;
         }

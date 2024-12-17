@@ -21,7 +21,9 @@ public partial class User
 
     public short? UserTypesId { get; set; }
 
+    public string? Cvv { get; set; }
+
     public virtual ICollection<Lend> Lends { get; set; } = new List<Lend>();
 
-    public virtual UsersType? UserType { get; set; }
+    public virtual UsersType? UserTypes { get; set; }
 }

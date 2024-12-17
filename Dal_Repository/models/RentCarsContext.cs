@@ -118,22 +118,27 @@ public partial class RentCarsContext : DbContext
 
         modelBuilder.Entity<Lend>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Lends__3213E83F82F185D6");
+            entity.HasKey(e => e.Id).HasName("PK__Lends__3213E83F3DD94342");
 
             entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CarId).HasColumnName("carId");
             entity.Property(e => e.Date).HasColumnName("date");
             entity.Property(e => e.Hour).HasColumnName("hour");
             entity.Property(e => e.Retuned).HasColumnName("retuned");
             entity.Property(e => e.UserId).HasColumnName("userId");
 
+            entity.HasOne(d => d.Car).WithMany(p => p.Lends)
+                .HasForeignKey(d => d.CarId)
+                .HasConstraintName("FK__Lends__carId__03F0984C");
+
             entity.HasOne(d => d.User).WithMany(p => p.Lends)
                 .HasForeignKey(d => d.UserId)
-                .HasConstraintName("FK__Lends__userId__59063A47");
+                .HasConstraintName("FK__Lends__userId__02FC7413");
         });
 
         modelBuilder.Entity<Return>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK__Returns__3213E83FC0291ECA");
+            entity.HasKey(e => e.Id).HasName("PK__Returns__3213E83F54CE5C15");
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Date).HasColumnName("date");
@@ -145,7 +150,7 @@ public partial class RentCarsContext : DbContext
 
             entity.HasOne(d => d.Lend).WithMany(p => p.Returns)
                 .HasForeignKey(d => d.LendId)
-                .HasConstraintName("FK__Returns__lendId__5BE2A6F2");
+                .HasConstraintName("FK__Returns__lendId__06CD04F7");
         });
 
         modelBuilder.Entity<User>(entity =>
@@ -157,6 +162,10 @@ public partial class RentCarsContext : DbContext
                 .HasMaxLength(10)
                 .IsUnicode(false)
                 .HasColumnName("creditNumber");
+            entity.Property(e => e.Cvv)
+                .HasMaxLength(10)
+                .IsUnicode(false)
+                .HasColumnName("cvv");
             entity.Property(e => e.ExpireDate).HasColumnName("expireDate");
             entity.Property(e => e.Name)
                 .HasMaxLength(20)
@@ -176,7 +185,7 @@ public partial class RentCarsContext : DbContext
                 .HasColumnName("tz");
             entity.Property(e => e.UserTypesId).HasColumnName("userTypesId");
 
-            entity.HasOne(d => d.UserType).WithMany(p => p.Users)
+            entity.HasOne(d => d.UserTypes).WithMany(p => p.Users)
                 .HasForeignKey(d => d.UserTypesId)
                 .HasConstraintName("FK__Users__userTypes__5629CD9C");
         });

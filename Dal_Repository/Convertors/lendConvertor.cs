@@ -22,6 +22,9 @@ namespace Dal_Repository.Convertors
             carDLEndDtoNew.Retuned=lend.Retuned;
             carDLEndDtoNew.Id=lend.Id;
             carDLEndDtoNew.UserId=lend.UserId;
+            carDLEndDtoNew.Car=Convertors.CarConvertor.ToCarDto(lend.Car);
+            carDLEndDtoNew.CarId=lend.CarId;
+            carDLEndDtoNew.User=Convertors.UserConvertor.ToUserDto(lend.User);
             return carDLEndDtoNew;
         }
         public static List<Dto_Common_Enteties.LendDto> ToListLendsDto(List<models.Lend> lends)
@@ -44,9 +47,10 @@ namespace Dal_Repository.Convertors
             lend.Retuned = LendDto.Retuned;
             lend.Id = LendDto.Id;
             lend.UserId = LendDto.UserId;
+            lend.CarId = LendDto.CarId;
+            lend.User =Convertors.UserConvertor.ToUser( LendDto.User);
+            lend.Car =Convertors.CarConvertor.ToCar( LendDto.Car);
             return lend;
-
-           
         }
     }
 }

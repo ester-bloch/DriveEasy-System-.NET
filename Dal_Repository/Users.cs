@@ -9,7 +9,7 @@ namespace Dal_Repository
         public async Task<List<Dto_Common_Enteties.UserDto>> SelctAllAsync()
         {
             models.RentCarsContext db = new models.RentCarsContext();
-            var q1 =await  db.Users.Include(c => c.UserType).ToListAsync();
+            var q1 =await  db.Users.Include(c => c.UserTypes).ToListAsync();
             return Convertors.UserConvertor.ToListUserDto(q1);
         }
         public async Task<int> AddAsync(Dto_Common_Enteties.UserDto user)
@@ -28,7 +28,7 @@ namespace Dal_Repository
         public async Task<UserDto> SelctOneAsync(string name, string password)
         {
             models.RentCarsContext db = new models.RentCarsContext();
-            var q1 = await db.Users.Include(c => c.UserType).ToListAsync();
+            var q1 = await db.Users.Include(c => c.UserTypes).ToListAsync();
             User found = q1.FirstOrDefault(k => k.Password.Equals(password) && k.Name == name);
             return Convertors.UserConvertor.ToUserDto(found);
         }

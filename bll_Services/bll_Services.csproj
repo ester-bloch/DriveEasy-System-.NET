@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Dal_Repository\Dal_Repository.csproj" />
     <ProjectReference Include="..\Dto_Common_Enteties\Dto_Common_Enteties.csproj" />
+    <ProjectReference Include="..\IBll_Services\IBll_Services.csproj" />
     <ProjectReference Include="..\Interfaces\Interfaces.csproj" />
   </ItemGroup>
 

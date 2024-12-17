@@ -5,9 +5,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Dal_Repository
 {
-    public class Cars
+    public class Cars:IDal_Reposirory.IDal_Repository_Cars
     {
-        public async Task<List<Dto_Common_Enteties.CarDto>> SelctAllAsync()
+        
+        public async Task<List<Dto_Common_Enteties.CarDto>> SelectAllAsync()
         {
             models.RentCarsContext db = new models.RentCarsContext();
             var q1 =await  db.Cars.Include(c => c.CarModelNavigation ).Include(c=>c.EngineTypeNavigation ).ToListAsync();
@@ -27,7 +28,7 @@ namespace Dal_Repository
             }
 
         }
-
+        
         public async Task<int> AddAsync(Dto_Common_Enteties.CarDto carDto)
         {
             try
@@ -81,5 +82,9 @@ namespace Dal_Repository
             int x =await db.SaveChangesAsync();
             return x;
         }
+
+       
+
+        
     }
 }

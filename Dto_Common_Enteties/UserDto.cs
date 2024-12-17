@@ -5,7 +5,6 @@
         public short Id { get; set; }
 
         public string? Name { get; set; }
-
         public string? Tz { get; set; }
         public string? Cvv { get; set; }
 
