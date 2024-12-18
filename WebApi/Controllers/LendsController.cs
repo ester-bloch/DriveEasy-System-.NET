@@ -20,11 +20,9 @@ namespace WebApi.Controllers
             return await Lends.DeleteAsync(id);
         }
         [HttpPost]
-        public async Task<int> PostAsync(Dto_Common_Enteties.LendDto u, int carId)
+        public async Task<int> PostAsync(Dto_Common_Enteties.LendDto u)
         {
             Bll_Services.LendsBll Lends = new Bll_Services.LendsBll();
-            //Bll_Services.CarsBll cars = new Bll_Services.CarsBll();
-            //cars.UpdateIsEmptyAsync(carId, false);
             return await Lends.AddAsync(u);
         }
         [HttpPut]

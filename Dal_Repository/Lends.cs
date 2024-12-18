@@ -9,8 +9,9 @@ namespace Dal_Repository
     {
         public async Task<List<Dto_Common_Enteties.LendDto>> SelectAllAsync()
         {
+            //            var q1 =await  db.Cars.Include(c => c.CarModelNavigation ).Include(c=>c.EngineTypeNavigation ).ToListAsync();
             models.RentCarsContext db = new models.RentCarsContext();
-            var q1 = await db.Lends.ToListAsync();
+            var q1 = await db.Lends.Include(l=>l.Car).Include(k=>k.User).ToListAsync();
             return Convertors.lendConvertor.ToListLendsDto(q1);
         }
         public async Task<short> SelectLastOne()
@@ -26,9 +27,15 @@ namespace Dal_Repository
             try
             {
                 models.RentCarsContext db = new models.RentCarsContext();
-                db.Lends.Add(Convertors.lendConvertor.ToLend(LendDto));
+                var newLend = Convertors.lendConvertor.ToLend(LendDto);
+                newLend.Retuned=false;
+                db.Lends.Add(newLend);
+                Car e = await db.Cars.FirstOrDefaultAsync(p => p.Id == LendDto.CarId);
+                e.Empty = false;
                 int x = await db.SaveChangesAsync();
-                return await SelectLastOne();
+                int maxId = db.Lends. Max(k => k.Id);
+                var y = await db.Lends.FirstOrDefaultAsync(k => k.Id == maxId);
+                return y.Id;
             }
             catch(Exception e) {
                 throw e;

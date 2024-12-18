@@ -45,7 +45,6 @@ namespace Dal_Repository.Convertors
             lend.Date = LendDto.Date;
             lend.Hour = LendDto.Hour;
             lend.Retuned = LendDto.Retuned;
-            lend.Id = LendDto.Id;
             lend.UserId = LendDto.UserId;
             lend.CarId = LendDto.CarId;
             lend.User =Convertors.UserConvertor.ToUser( LendDto.User);
