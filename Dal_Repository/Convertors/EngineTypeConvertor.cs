@@ -20,7 +20,7 @@ namespace Dal_Repository.Convertors
             
             return engineTypeDtoNew;
         }
-        public static List<Dto_Common_Enteties.EngineTypeDto> ToListUserDto(List<models.EngineType> engineTypes)
+        public static List<Dto_Common_Enteties.EngineTypeDto> ToListEngineTypeDto(List<models.EngineType> engineTypes)
         {
             if (engineTypes == null) return null;
 

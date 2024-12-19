@@ -14,7 +14,7 @@ namespace Dal_Repository
         public async Task<List<Dto_Common_Enteties.ReturnDto>> SelectAllAsync()
         {
             models.RentCarsContext db = new models.RentCarsContext();
-            var q1 = await db.Returns.Include(l => l.Retuned).ToListAsync();
+            var q1 = await db.Returns.ToListAsync();
             return Convertors.ReturnConvertor.ToListReturnsDto(q1);
         }
         public async Task<int> AddAsync(Dto_Common_Enteties.ReturnDto ReturnDto)
