@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Dto_Common_Enteties
 {
-    public  class CarModelDto
+    public class CarModelDto
     {
         public short Id { get; set; }
 
@@ -13,7 +13,7 @@ namespace Dto_Common_Enteties
 
         public short? CarType { get; set; }
 
-       // public CarTypeDto? CarTypeNavigation { get; set; }
+        public CarTypeDto? CarTypeDto { get; set; }
         public string? EngineTypeDescription { get; set; }
 
     }

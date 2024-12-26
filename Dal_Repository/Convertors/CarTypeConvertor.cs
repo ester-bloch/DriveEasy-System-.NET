@@ -18,7 +18,7 @@ namespace Dal_Repository.Convertors
             carDtoNew.Description = carType.Description;
             return carDtoNew;
         }
-        public static List<Dto_Common_Enteties.CarTypeDto> ToListUserDto(List<models.CarType> carTypes)
+        public static List<Dto_Common_Enteties.CarTypeDto> ToListCarTypeDto(List<models.CarType> carTypes)
         {
             if (carTypes == null) return null;
 

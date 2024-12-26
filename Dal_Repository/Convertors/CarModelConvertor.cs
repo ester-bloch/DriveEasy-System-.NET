@@ -18,9 +18,13 @@ namespace Dal_Repository.Convertors
             carModelDtoNew.Id = carModel.Id;
             carModelDtoNew.Company = carModel.Company;
             carModelDtoNew.Model = carModel.Model;
-           
-            if (carModel.CarTypeNavigation != null)
-                carModelDtoNew.CarType = carModel.CarType;
+            //if (car.CarModel != null)
+            //    carDtoNew.CarModelDto = CarModelConvertor.ToCarModelDto(car.CarModelNavigation);
+            //if (car.EngineType != null)
+            //    carDtoNew.EngineTypeDto = EngineTypeConvertor.ToEngineTypeDto(car.EngineTypeNavigation);
+
+            if (carModel.CarType != null)
+                carModelDtoNew.CarTypeDto =CarTypeConvertor.ToCarTypeDto( carModel.CarTypeNavigation);
             return carModelDtoNew;
         }
         public static List<Dto_Common_Enteties.CarModelDto> ToListCarModelDto(List<models.CarModel> carModels)

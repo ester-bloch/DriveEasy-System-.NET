@@ -21,6 +21,7 @@ namespace Dal_Repository.Convertors
             carDtoNew.City = car.City;
             carDtoNew.Pic = car.Pic;
             carDtoNew.Year = car.Year;
+            carDtoNew.PricePerHour = car.PricePerHour;
             carDtoNew.AutoGir=car.AutoGir;
             carDtoNew.PassNum = car.PassNum;
             carDtoNew.NumPlaces = car.NumPlaces;
@@ -56,6 +57,7 @@ namespace Dal_Repository.Convertors
             car.Pic = carDto.Pic;
             car.AutoGir = carDto.AutoGir;
             car.NumPlaces = carDto.NumPlaces;
+            car.PricePerHour = carDto.PricePerHour;
             car.Year = carDto.Year;
             car.PassNum = carDto.PassNum;
             car.LeftGas = carDto.LeftGas;
