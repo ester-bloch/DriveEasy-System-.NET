@@ -1,11 +1,12 @@
-﻿namespace IBll_Services
+﻿using Dto_Common_Enteties;
+namespace IBll_Services
 {
-    public interface IcarsBll:IBll<Dto_Common_Enteties.CarDto>
+    public interface IcarsBll:IBll<CarDto>
     {
-        Task<List<Dto_Common_Enteties.CarDto>> SelectAllAsync();
+        Task<List<CarDto>> SelectAllAsync();
 
-        Task<int> AddAsync(Dto_Common_Enteties.CarDto u);
-        Task<int> UpdateAsync(int id, Dto_Common_Enteties.CarDto u);
+        Task<int> AddAsync(CarDto u);
+        Task<int> UpdateAsync(int id, CarDto u);
 
         Task<int> UpdateIsEmptyAsync(int id, bool empty);
 

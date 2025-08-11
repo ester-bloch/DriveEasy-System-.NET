@@ -1,6 +1,9 @@
-﻿namespace Bll_Services
+﻿using Dto_Common_Enteties;
+using IBll_Services;
+
+namespace Bll_Services
 {
-    public class CarModelsBll
+    public class CarModelsBll: IBll<CarModelDto>
     {
         
         public async Task<List<Dto_Common_Enteties.CarModelDto>> SelectAllAsync()
@@ -24,6 +27,11 @@
         {            //מקום של בדיקת תקינות
             var CarModelsDal = new Dal_Repository.CarModels();
             return await CarModelsDal.DeleteAsync(id);
+        }
+
+        public Task<int> UpdateIsEmptyAsync(int id, bool empty)
+        {
+            throw new NotImplementedException();
         }
     }
 }
